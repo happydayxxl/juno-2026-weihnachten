@@ -43,7 +43,7 @@ button:active { transform: scale(.97); }
   background: var(--night);
 }
 
-/* Bild und Augenlid teilen sich bei jeder Fenstergröße dieselbe Fläche. */
+/* Bild, Augenlid und Ohren teilen sich bei jeder Fenstergröße dieselbe Fläche. */
 .winter-scene {
   position: absolute;
   z-index: -3;
@@ -54,6 +54,13 @@ button:active { transform: scale(.97); }
   width: clamp(100%, 240svh, 110%);
   height: 100%;
   background: url("/wunderland-breit.webp") center / 100% 100% no-repeat;
+}
+.rabbit-ears {
+  position: absolute;
+  left: calc(1500 / 1942 * 100%);
+  top: calc(270 / 809 * 100%);
+  width: calc(240 / 1942 * 100%);
+  height: calc(200 / 809 * 100%);
 }
 .rabbit-eye {
   position: absolute;
@@ -341,6 +348,12 @@ p {
     width: 100%;
     height: 100%;
   }
+  .rabbit-ears {
+    left: calc(640 / 910 * 100%);
+    top: calc(1120 / 1727 * 100%);
+    width: calc(240 / 910 * 100%);
+    height: calc(200 / 1727 * 100%);
+  }
   .rabbit-eye {
     left: 76.813%;
     top: 72.38%;
@@ -417,5 +430,5 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .snow, .rabbit-eye { display: none; }
+  .snow, .rabbit-eye, .rabbit-ears { display: none; }
 }

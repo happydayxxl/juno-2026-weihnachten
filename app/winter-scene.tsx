@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { RabbitEars } from "./rabbit-ears";
 
 const duration = "290ms";
 
@@ -44,6 +45,7 @@ export function WinterScene() {
 
   return (
     <div className="winter-scene" aria-hidden="true">
+      <RabbitEars />
       <svg className="rabbit-eye" ref={eye} viewBox="0 0 34 24" preserveAspectRatio="none">
         <defs>
           <linearGradient id="fur" x1="0" y1="0" x2=".8" y2="1">
