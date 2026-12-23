@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import landscapeArt from "../public/wunderland-breit.webp";
+import portraitArt from "../public/wunderland-hoch.webp";
 
 // Konturen im 240 × 200 Pixel großen Ausschnitt rund um den Kopf.
 const landscape = {
@@ -113,7 +115,7 @@ export function RabbitEars() {
     function reset() {
       clear();
       if (motion.matches || document.hidden) return;
-      image.src = mobile.matches ? "/wunderland-hoch.webp" : "/wunderland-breit.webp";
+      image.src = mobile.matches ? portraitArt.src : landscapeArt.src;
       timer = window.setTimeout(move, 3200 + Math.random() * 900);
     }
 

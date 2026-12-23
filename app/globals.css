@@ -43,17 +43,40 @@ button:active { transform: scale(.97); }
   background: var(--night);
 }
 
-/* Bild, Augenlid und Ohren teilen sich bei jeder Fenstergröße dieselbe Fläche. */
+/* Die Illustration behält ihr Seitenverhältnis. Der Hase und seine
+   Animationen liegen auf derselben, rechts ausgerichteten Bildfläche. */
 .winter-scene {
+  --art-width: min(167vw, calc(100svh * 1942 / 809));
+  --offset: calc((var(--art-width) - 100vw) / 4);
+  --art: url("../public/wunderland-breit.webp");
   position: absolute;
   z-index: -3;
   pointer-events: none;
-  left: 50%;
+  right: calc(-1 * var(--offset));
   bottom: 0;
-  transform: translateX(-50%);
-  width: clamp(100%, 240svh, 110%);
-  height: 100%;
-  background: url("/wunderland-breit.webp") center / 100% 100% no-repeat;
+  width: var(--art-width);
+  aspect-ratio: 1942 / 809;
+  background: var(--art) center / cover no-repeat;
+  mask-image: linear-gradient(transparent, black 8%);
+}
+
+/* Im Querformat rücken die beiden Bildränder zusammen. Der verschneite
+   Dorfplatz bleibt in der Mitte, der Baum links vom Text. */
+@media (orientation: landscape) and (max-aspect-ratio: 1942/809) {
+  .winter-scene::before, .winter-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: inherit;
+  }
+  .winter-scene::before {
+    transform: translateX(var(--offset));
+    mask-image: linear-gradient(90deg, black calc(50% + 6vw), transparent calc(50% + 17vw));
+  }
+  .winter-scene::after {
+    transform: translateX(calc(2 * var(--offset)));
+    mask-image: linear-gradient(90deg, black calc(33vw + var(--offset)), transparent calc(44vw + var(--offset)));
+  }
 }
 .rabbit-ears {
   position: absolute;
@@ -73,7 +96,7 @@ button:active { transform: scale(.97); }
 .stage {
   display: grid;
   place-items: center;
-  min-height: max(84svh, 425px);
+  min-height: max(425px, clamp(77svh, 56vw, 84svh));
   padding: 18px 0;
 }
 
@@ -312,31 +335,23 @@ p {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (min-aspect-ratio: 13/5) {
+@media (min-aspect-ratio: 1942/809) {
   .scene::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -4;
-    background: url("/wunderland-breit.webp") center / 100% 100% no-repeat;
+    background: url("../public/wunderland-breit.webp") center / 100% 100% no-repeat;
     filter: blur(20px);
   }
   .winter-scene {
     mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
-    width: 240svh;
-  }
-}
-
-@media (max-aspect-ratio: 50/27) {
-  .winter-scene {
-    background-image: linear-gradient(var(--night), transparent 8%), url("/wunderland-breit.webp");
-    width: 110%;
-    height: 54vw;
+    right: 50%;
+    transform: translateX(50%);
   }
 }
 
 @media (max-aspect-ratio: 7/5) {
-  .stage { min-height: 89svh; }
   h1 { font-size: 6vw; }
   p { font-size: 2.2vw; }
 }
@@ -344,9 +359,10 @@ p {
 @media (max-aspect-ratio: 1/1) {
   .scene { min-height: max(100svh, 530px); }
   .winter-scene {
-    background-image: url("/wunderland-hoch.webp");
+    --art: url("../public/wunderland-hoch.webp");
+    right: 0;
     width: 100%;
-    height: 100%;
+    aspect-ratio: 910 / 1727;
   }
   .rabbit-ears {
     left: calc(640 / 910 * 100%);
@@ -385,18 +401,13 @@ p {
 
 @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) {
   .winter-scene {
-    height: min(190vw, 130svh);
-    top: 75%;
-    transform: translate(-50%, -75%);
+    bottom: 14%;
+    transform: translateY(14%);
   }
-  .stage { min-height: 60svh; }
-  .scene::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(var(--night) 30%, #020e24ba 59%, transparent 80%);
-    z-index: -2;
-  }
+  .stage { min-height: 55svh; padding-top: 40px; }
+  .welcome h1 { font-size: min(10vw, 6.3svh); }
+  .welcome .name { font-size: 2.35em; }
+  .welcome p { font-size: min(3.75vw, 2.4svh); }
 }
 
 @media (max-aspect-ratio: 1/1) and (max-width: 520px) {
