@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Dreamcatcher } from "./dreamcatcher";
 import { ArrowLeft, Gift, Lightbulb, Snowflake } from "lucide-react";
 import { MusicBox } from "./music-box";
+import { WinterScene } from "./winter-scene";
 import { versteck } from "./versteck";
 
 function Key() {
@@ -59,6 +60,7 @@ export default function Home() {
         show(({ dream: "found", found: "clue", clue: "welcome" } as const)[step]);
       }
     }}>
+      <WinterScene />
       <Snow />
       <MusicBox />
       <div className="stage">

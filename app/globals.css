@@ -40,7 +40,27 @@ button:active { transform: scale(.97); }
   isolation: isolate;
   overflow: hidden;
   text-align: center;
-  background: var(--night) url("/wunderland.webp") center bottom / 100% 100% no-repeat;
+  background: var(--night);
+}
+
+/* Bild und Augenlid teilen sich bei jeder Fenstergröße dieselbe Fläche. */
+.winter-scene {
+  position: absolute;
+  z-index: -3;
+  pointer-events: none;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: clamp(100%, 240svh, 110%);
+  height: 100%;
+  background: url("/wunderland-breit.webp") center / 100% 100% no-repeat;
+}
+.rabbit-eye {
+  position: absolute;
+  left: 79.969%;
+  top: 50.556%;
+  width: 1.751%;
+  height: 2.967%;
 }
 
 .stage {
@@ -285,25 +305,47 @@ p {
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (min-aspect-ratio: 2/1) {
-  .scene { background-size: cover; background-position: center 70%; }
+@media (min-aspect-ratio: 13/5) {
+  .scene::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -4;
+    background: url("/wunderland-breit.webp") center / 100% 100% no-repeat;
+    filter: blur(20px);
+  }
+  .winter-scene {
+    mask-image: linear-gradient(90deg, transparent, black 7% 93%, transparent);
+    width: 240svh;
+  }
+}
+
+@media (max-aspect-ratio: 50/27) {
+  .winter-scene {
+    background-image: linear-gradient(var(--night), transparent 8%), url("/wunderland-breit.webp");
+    width: 110%;
+    height: 54vw;
+  }
 }
 
 @media (max-aspect-ratio: 7/5) {
-  .scene {
-    background-image: linear-gradient(var(--night), transparent 12%), url("/wunderland.webp");
-    background-size: 100% 72svh;
-  }
   .stage { min-height: 89svh; }
   h1 { font-size: 6vw; }
   p { font-size: 2.2vw; }
 }
 
 @media (max-aspect-ratio: 1/1) {
-  .scene {
-    min-height: max(100svh, 530px);
+  .scene { min-height: max(100svh, 530px); }
+  .winter-scene {
     background-image: url("/wunderland-hoch.webp");
-    background-size: 100% 100%;
+    width: 100%;
+    height: 100%;
+  }
+  .rabbit-eye {
+    left: 76.813%;
+    top: 72.38%;
+    width: 3.736%;
+    height: 1.39%;
   }
   .stage { min-height: max(62svh, 390px); padding: 54px 0 16px; }
   .music { height: 36px; font-size: 12px; padding: 0 14px; right: 16px; top: 16px; }
@@ -329,7 +371,11 @@ p {
 }
 
 @media (min-aspect-ratio: 3/5) and (max-aspect-ratio: 1/1) {
-  .scene { background-size: 100% min(190vw, 130svh); background-position: center 75%; }
+  .winter-scene {
+    height: min(190vw, 130svh);
+    top: 75%;
+    transform: translate(-50%, -75%);
+  }
   .stage { min-height: 60svh; }
   .scene::before {
     content: "";
@@ -371,5 +417,5 @@ p {
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .snow { display: none; }
+  .snow, .rabbit-eye { display: none; }
 }
